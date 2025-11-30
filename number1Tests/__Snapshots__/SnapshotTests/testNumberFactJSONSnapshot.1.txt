@@ -1,0 +1,5 @@
+▿ NumberFact
+  - date: 2025-11-27T21:11:08Z
+  - id: 1D42EA5F-AFCB-4FE1-BD4A-AE17C7B9663D
+  - number: 100
+  - text: "100 is a perfect square"

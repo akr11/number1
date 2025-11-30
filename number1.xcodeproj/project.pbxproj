@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		8391BE892ED8E27B00BD71B7 /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 83SNAP0022E720CCD0006843F /* SnapshotTesting */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		831BEE792E720CCF0006843F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -72,6 +76,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8391BE892ED8E27B00BD71B7 /* SnapshotTesting in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -148,6 +153,7 @@
 			);
 			name = number1Tests;
 			packageProductDependencies = (
+				83SNAP0022E720CCD0006843F /* SnapshotTesting */,
 			);
 			productName = number1Tests;
 			productReference = 831BEE782E720CCF0006843F /* number1Tests.xctest */;
@@ -208,6 +214,9 @@
 			);
 			mainGroup = 831BEE5D2E720CCD0006843F;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				83SNAP0012E720CCD0006843F /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 831BEE672E720CCD0006843F /* Products */;
 			projectDirPath = "";
@@ -575,6 +584,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		83SNAP0012E720CCD0006843F /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-snapshot-testing";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.12.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		83SNAP0022E720CCD0006843F /* SnapshotTesting */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 83SNAP0012E720CCD0006843F /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;
+			productName = SnapshotTesting;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 831BEE5E2E720CCD0006843F /* Project object */;
 }
