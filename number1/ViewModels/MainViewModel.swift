@@ -38,16 +38,21 @@ class MainViewModel: ObservableObject {
 
     func getFactFor(number: Int) {
         Task {
-            isLoading = true
-            defer { isLoading = false }
-
-            do {
-                let fact = try await apiService.getFactFor(number: number)
-                facts.append(fact)
-                saveFact(fact)
-            } catch {
-                errorMessage = "Помилка отримання факту: \(error.localizedDescription)"
-            }
+            await fetchFact(for: number)
+        }
+    }
+    
+    /// Async version that can be used with `async let` for concurrent fetches
+    func fetchFact(for number: Int) async {
+        isLoading = true
+        defer { isLoading = false }
+        
+        do {
+            let fact = try await apiService.getFactFor(number: number)
+            facts.append(fact)
+            saveFact(fact)
+        } catch {
+            errorMessage = "Помилка отримання факту: \(error.localizedDescription)"
         }
     }
 
