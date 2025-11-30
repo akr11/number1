@@ -36,33 +36,29 @@ class MainViewModel: ObservableObject {
     }
 
 
-    func getFactFor(number: Int) {
-        Task {
-            isLoading = true
-            defer { isLoading = false }
+    func getFactFor(number: Int) async {
+        isLoading = true
+        defer { isLoading = false }
 
-            do {
-                let fact = try await apiService.getFactFor(number: number)
-                facts.append(fact)
-                saveFact(fact)
-            } catch {
-                errorMessage = "Помилка отримання факту: \(error.localizedDescription)"
-            }
+        do {
+            let fact = try await apiService.getFactFor(number: number)
+            facts.append(fact)
+            saveFact(fact)
+        } catch {
+            errorMessage = "Помилка отримання факту: \(error.localizedDescription)"
         }
     }
 
-    func getRandomFact() {
-        Task {
-            isLoading = true
-            defer { isLoading = false }
+    func getRandomFact() async {
+        isLoading = true
+        defer { isLoading = false }
 
-            do {
-                let fact = try await apiService.getRandomFact()
-                facts.append(fact)
-                saveFact(fact)
-            } catch {
-                errorMessage = "Помилка отримання випадкового факту: \(error.localizedDescription)"
-            }
+        do {
+            let fact = try await apiService.getRandomFact()
+            facts.append(fact)
+            saveFact(fact)
+        } catch {
+            errorMessage = "Помилка отримання випадкового факту: \(error.localizedDescription)"
         }
     }
 

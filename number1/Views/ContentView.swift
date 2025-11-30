@@ -31,7 +31,9 @@ struct ContentView: View {
 
                         Button("Отримати факт") {
                             if let number = Int(inputNumber), number >= 0 {
-                                viewModel.getFactFor(number: number)
+                                Task {
+                                    await viewModel.getFactFor(number: number)
+                                }
                                 inputNumber = ""
                                 hideKeyboard()
                             }
@@ -45,7 +47,9 @@ struct ContentView: View {
                     }
 
                     Button("Отримати факт про випадкове число") {
-                        viewModel.getRandomFact()
+                        Task {
+                            await viewModel.getRandomFact()
+                        }
                         hideKeyboard()
                     }
                     .padding(.horizontal, 16)
