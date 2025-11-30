@@ -19,8 +19,21 @@ class NumbersAPIService: ObservableObject {
             throw APIError.invalidURL
         }
 
-        let (data, _) = try await URLSession.shared.data(from: url)
-        let factText = String(data: data, encoding: .utf8) ?? "Факт не знайдено"
+        let (data, response) = try await URLSession.shared.data(from: url)
+        
+        // Validate HTTP response
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw APIError.invalidResponse
+        }
+        
+        guard (200...299).contains(httpResponse.statusCode) else {
+            throw APIError.serverError(statusCode: httpResponse.statusCode)
+        }
+        
+        // Validate and decode data
+        guard let factText = String(data: data, encoding: .utf8), !factText.isEmpty else {
+            throw APIError.noData
+        }
 
         return NumberFact(number: number, text: factText)
     }
@@ -31,8 +44,21 @@ class NumbersAPIService: ObservableObject {
             throw APIError.invalidURL
         }
 
-        let (data, _) = try await URLSession.shared.data(from: url)
-        let factText = String(data: data, encoding: .utf8) ?? "Факт не знайдено"
+        let (data, response) = try await URLSession.shared.data(from: url)
+        
+        // Validate HTTP response
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw APIError.invalidResponse
+        }
+        
+        guard (200...299).contains(httpResponse.statusCode) else {
+            throw APIError.serverError(statusCode: httpResponse.statusCode)
+        }
+        
+        // Validate and decode data
+        guard let factText = String(data: data, encoding: .utf8), !factText.isEmpty else {
+            throw APIError.noData
+        }
 
         // Extract number from response (assuming format like "42 is...")
         let number = extractNumberFromFact(factText) ?? 0
@@ -49,6 +75,8 @@ class NumbersAPIService: ObservableObject {
 enum APIError: Error {
     case invalidURL
     case noData
+    case invalidResponse
+    case serverError(statusCode: Int)
 
     var localizedDescription: String {
         switch self {
@@ -56,6 +84,10 @@ enum APIError: Error {
             return "Невірний URL"
         case .noData:
             return "Дані не отримано"
+        case .invalidResponse:
+            return "Невірна відповідь сервера"
+        case .serverError(let statusCode):
+            return "Помилка сервера (код: \(statusCode))"
         }
     }
 }
