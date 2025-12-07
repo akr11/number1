@@ -439,6 +439,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				SKIP_INSTALL = NO;
 			};
 			name = Debug;
 		};
@@ -469,6 +470,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				SKIP_INSTALL = NO;
 			};
 			name = Release;
 		};
@@ -524,6 +526,7 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = number1;
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 			};
 			name = Debug;
 		};
@@ -541,6 +544,7 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = number1;
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 			};
 			name = Release;
 		};
